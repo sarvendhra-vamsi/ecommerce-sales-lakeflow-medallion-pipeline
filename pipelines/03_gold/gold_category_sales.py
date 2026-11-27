@@ -15,7 +15,7 @@ def gold_category_sales():
         .groupBy("category")
         .agg(
             count("*").alias("total_delivered_orders"),
-            sum("quantity"").alias("total_units_sold"),
+            sum("quantity").alias("total_units_sold"),
             sum(col("quantity") * col("unit_price")).alias("total_revenue"),
             round(
                 sum(col("quantity") * col("unit_price")) / count("*"), 2

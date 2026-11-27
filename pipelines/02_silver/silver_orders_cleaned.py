@@ -3,7 +3,7 @@ from pyspark.sql.functions import col, trim, regexp_replace, initcap, upper
 
 def read_bronze():
     return spark.readStream.table(
-        "ecommerse_sdp.default.bronze_orders_sdp" 
+        "ecommerse_sdp.default.bronze_orders_sdp"
     )
 
 def clean_string_columns(df):
